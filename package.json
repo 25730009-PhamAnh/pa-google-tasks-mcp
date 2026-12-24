@@ -1,20 +1,29 @@
 {
-  "name": "google-tasks-mcp",
-  "version": "0.1.0",
+  "name": "pa-google-tasks-mcp",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Remote MCP server on Cloudflare Workers that lets any MCP client or agent read and write your Google Tasks.",
-  "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "typecheck": "tsc --noEmit"
+  "description": "MCP server that lets any MCP client or agent read and write your Google Tasks.",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "bin": {
+    "pa-google-tasks-mcp": "dist/stdio.js",
+    "pa-google-tasks-mcp-http": "dist/http.js",
+    "pa-google-tasks-mcp-auth": "dist/auth.js"
   },
-  "dependencies": {
-    "@cloudflare/workers-oauth-provider": ">=0.0.5 <0.2.0"
+  "exports": {
+    ".": "./dist/handler.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/http.js",
+    "start:stdio": "node dist/stdio.js",
+    "auth": "node dist/auth.js"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^4.20250601.0",
-    "typescript": "^5.8.0",
-    "wrangler": "^4.20.0"
+    "@types/node": "^20.11.0",
+    "typescript": "^5.4.0"
   }
 }

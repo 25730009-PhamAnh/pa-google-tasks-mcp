@@ -1,4 +1,4 @@
-import { tasksApi } from "./google";
+import { tasksApi } from "./google.js";
 
 /** Thrown for bad tool arguments; reported back to the model as a tool error. */
 export class ToolInputError extends Error {

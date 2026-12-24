@@ -1,4 +1,0 @@
-# Copy to .dev.vars for `npm run dev`. .dev.vars is git-ignored.
-# Use an OAuth client whose redirect URIs include http://localhost:8788/callback
-GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
-GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
