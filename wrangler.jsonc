@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "google-tasks-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": true,
+  "kv_namespaces": [
+    {
+      // Used by @cloudflare/workers-oauth-provider for clients, grants and tokens,
+      // and by this server for short-lived sign-in state.
+      // Create it with `npx wrangler kv namespace create OAUTH_KV` (or in the dashboard)
+      // and paste the id here.
+      "binding": "OAUTH_KV",
+      "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+    }
+  ],
+  // Secrets (never put them in this file):
+  //   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
+  // Set them with `npx wrangler secret put <NAME>` or in the dashboard.
+  "observability": { "enabled": true },
+  "dev": { "port": 8788 }
+}
