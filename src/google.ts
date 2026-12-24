@@ -128,7 +128,7 @@ export async function refreshGoogleToken(env: Env, refreshToken: string): Promis
 
 /**
  * Seconds our own MCP access token should live: a little less than the Google
- * token it wraps, so Claude refreshes ours (and we refresh Google's) in time.
+ * token it wraps, so the client refreshes ours (and we refresh Google's) in time.
  */
 export function accessTokenTtlSeconds(expiresAt: number): number {
   return Math.max(60, Math.floor((expiresAt - Date.now()) / 1000) - 120);

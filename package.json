@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Remote MCP server on Cloudflare Workers that lets Claude read and write your Google Tasks.",
+  "description": "Remote MCP server on Cloudflare Workers that lets any MCP client or agent read and write your Google Tasks.",
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",

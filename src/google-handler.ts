@@ -2,14 +2,14 @@
  * The non-MCP routes: the consent page, the hop to Google, and Google's callback.
  *
  * Flow:
- *   1. GET  /authorize  Claude sends the browser here. We show who is asking,
+ *   1. GET  /authorize  The MCP client sends the browser here. We show who is asking,
  *                       with a CSRF token bound to a SameSite=Strict cookie.
  *   2. POST /authorize  The user approves. We store the request under a random
  *                       state (bound to a SameSite=Lax cookie) and go to Google
  *                       with PKCE.
  *   3. GET  /callback   Google returns. We check state against the cookie, swap
  *                       the code for Google tokens, and let the OAuth provider
- *                       finish, which redirects back to Claude with our own code.
+ *                       finish, which redirects back to the client with our own code.
  *
  * The consent step matters: anyone can register an OAuth client here, so without
  * it a malicious client could ride on an earlier Google approval silently.
@@ -90,7 +90,7 @@ function errorPage(message: string, status = 400): Response {
   return html(messagePage("Could not connect Google Tasks", message), status);
 }
 
-/** GET /authorize: validate Claude's request and show the consent page. */
+/** GET /authorize: validate the MCP client's request and show the consent page. */
 async function showConsent(request: Request, env: Env): Promise<Response> {
   let oauthReqInfo: AuthRequest;
   try {
@@ -128,13 +128,13 @@ async function approve(request: Request, env: Env): Promise<Response> {
   const csrf = form.get("csrf");
   const cookieCsrf = getCookie(request, CSRF_COOKIE);
   if (typeof consentId !== "string" || typeof csrf !== "string" || !cookieCsrf) {
-    return errorPage("The approval form is incomplete. Start the connection again from Claude.");
+    return errorPage("The approval form is incomplete. Start the connection again from your app.");
   }
   const raw = await env.OAUTH_KV.get(`consent:${consentId}`);
-  if (!raw) return errorPage("This approval has expired. Start the connection again from Claude.");
+  if (!raw) return errorPage("This approval has expired. Start the connection again from your app.");
   const consent = JSON.parse(raw) as ConsentRecord;
   if (!timingSafeEqual(csrf, consent.csrf) || !timingSafeEqual(cookieCsrf, consent.csrf)) {
-    return errorPage("The approval could not be verified. Start the connection again from Claude.", 403);
+    return errorPage("The approval could not be verified. Start the connection again from your app.", 403);
   }
   await env.OAUTH_KV.delete(`consent:${consentId}`);
 
@@ -168,10 +168,10 @@ async function callback(request: Request, env: Env): Promise<Response> {
   const code = url.searchParams.get("code");
   const cookieState = getCookie(request, STATE_COOKIE);
   if (!state || !code || !cookieState || !timingSafeEqual(state, cookieState)) {
-    return errorPage("The sign-in could not be verified. Start the connection again from Claude.", 403);
+    return errorPage("The sign-in could not be verified. Start the connection again from your app.", 403);
   }
   const raw = await env.OAUTH_KV.get(`state:${state}`);
-  if (!raw) return errorPage("This sign-in has expired. Start the connection again from Claude.");
+  if (!raw) return errorPage("This sign-in has expired. Start the connection again from your app.");
   await env.OAUTH_KV.delete(`state:${state}`);
   const { oauthReqInfo, codeVerifier } = JSON.parse(raw) as StateRecord;
 
@@ -207,7 +207,7 @@ export const GoogleHandler = {
     if (pathname === "/callback" && request.method === "GET") return callback(request, env);
     if (pathname === "/" && request.method === "GET") {
       return new Response(
-        "Google Tasks MCP server. Add this server's /mcp address to Claude as a custom connector.\n",
+        "Google Tasks MCP server. Point any MCP client at this server's /mcp address.\n",
         { headers: { "content-type": "text/plain; charset=utf-8" } },
       );
     }

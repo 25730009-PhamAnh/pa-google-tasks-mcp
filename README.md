@@ -1,7 +1,11 @@
 # pa-google-tasks-mcp
 
-A remote [MCP](https://modelcontextprotocol.io) server that lets Claude, or any MCP
-client, read and change your Google Tasks. It runs on Cloudflare Workers.
+A remote [MCP](https://modelcontextprotocol.io) server that gives any MCP-capable
+agent or client (Claude, ChatGPT, Cursor, VS Code, your own agents, and so on) read
+and write access to your Google Tasks. It runs on Cloudflare Workers.
+
+Any client that supports remote MCP servers over Streamable HTTP with OAuth can
+connect: point it at `https://<your-worker>/mcp` and sign in with Google when asked.
 
 ## Tools
 
@@ -24,7 +28,8 @@ Google Tasks keeps only the date of a due date, so `due` is `YYYY-MM-DD`.
 
 - **Transport:** Streamable HTTP at `/mcp`. Stateless: each request gets a plain JSON
   reply, with no sessions, SSE streams or Durable Objects.
-- **Claude ↔ server:** OAuth 2.1 with dynamic client registration, handled by
+- **Client ↔ server:** standard MCP authorization (OAuth 2.1 with PKCE, dynamic
+  client registration and discovery metadata), handled by
   [`@cloudflare/workers-oauth-provider`](https://github.com/cloudflare/workers-oauth-provider).
 - **Server ↔ Google:** Google OAuth with PKCE, asking only for
   `https://www.googleapis.com/auth/tasks`. Google's tokens are kept encrypted inside the
