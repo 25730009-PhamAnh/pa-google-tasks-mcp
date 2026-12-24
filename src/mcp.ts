@@ -8,7 +8,7 @@
 import { GoogleApiError, type TokenProvider } from "./google.js";
 import { ToolInputError, toolsByName, tools } from "./tools.js";
 
-export const SERVER_INFO = { name: "pa-google-tasks-mcp", title: "Google Tasks", version: "0.2.0" };
+export const SERVER_INFO = { name: "pa-google-tasks-mcp", title: "Google Tasks", version: "0.3.0" };
 
 const SUPPORTED_PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const LATEST_PROTOCOL_VERSION = SUPPORTED_PROTOCOL_VERSIONS[0]!;

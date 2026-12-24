@@ -1,20 +1,25 @@
 {
   "name": "pa-google-tasks-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "description": "MCP server that lets any MCP client or agent read and write your Google Tasks.",
   "license": "MIT",
-  "engines": { "node": ">=18.17" },
+  "engines": {
+    "node": ">=20"
+  },
   "bin": {
     "pa-google-tasks-mcp": "dist/stdio.js",
     "pa-google-tasks-mcp-http": "dist/http.js",
     "pa-google-tasks-mcp-auth": "dist/auth.js"
   },
   "exports": {
-    ".": "./dist/handler.js"
+    ".": "./dist/index.js",
+    "./file-store": "./dist/file-store.js"
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
@@ -24,6 +29,6 @@
   },
   "devDependencies": {
     "@types/node": "^20.11.0",
-    "typescript": "^5.4.0"
+    "typescript": "^5.7.0"
   }
 }
